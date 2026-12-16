@@ -28,24 +28,17 @@ const Art = (() => {
     poly(ctx, fill, Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r * 0.45 : r; return [x + Math.cos(a) * d, y + Math.sin(a) * d]; }), stroke, 2);
   }
 
-  // ---- the explorer: a little round helmet, red suit, black visor ----
-  function explorer(ctx, x, y, size, face, t, moving) {
-    const bob = moving ? Math.sin(t * 22) * 1.6 : Math.sin(t * 3) * 0.8;
-    at(ctx, x, y + bob, size, () => {
-      oval(ctx, 0, 21, 12, 3, "rgba(0,0,0,.25)");
-      const step = moving ? Math.sin(t * 22) * 4 : 0;
-      oval(ctx, -6, 17 + step * 0.3, 5, 4, BLACK); oval(ctx, 6, 17 - step * 0.3, 5, 4, BLACK);
-      box(ctx, -11, -3, 22, 21, 8, RED, BLACK, 2.5);
-      box(ctx, -5, 5, 10, 8, 3, "#ffd23d", BLACK, 1.5);
-      circle(ctx, 0, -9, 14, "#f4f4f8", BLACK, 2.5);
-      const dx = face.x * 4, dy = face.y * 3;
-      box(ctx, -10 + dx, -16 + dy, 20, 14, 7, BLACK);
-      oval(ctx, -4 + dx, -13 + dy, 3.4, 2, "rgba(255,255,255,.85)", null, 0, -0.4);
-      circle(ctx, 0, -23, 2.4, RED, BLACK, 1.5); line(ctx, [[0, -21], [0, -23]], BLACK, 1.5);
-    });
+  // ---- the hero: the level's own monster, walking through the maze ----
+  function hero(ctx, id, x, y, size, face, t, moving) {
+    const hop = moving ? Math.abs(Math.sin(t * 14)) * 4 : Math.sin(t * 3) * 1;
+    const lean = moving ? Math.sin(t * 14) * 0.08 : 0;
+    ctx.save(); ctx.translate(x, y - hop); ctx.rotate(lean); if (face.x < 0) ctx.scale(-1, 1); ctx.translate(-x, -(y - hop));
+    ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(x, y + size * 0.4 + hop, size * 0.3, size * 0.08, 0, 0, TAU); ctx.fill();
+    at(ctx, x, y - hop, size, () => FRIENDS[id](ctx));
+    ctx.restore();
   }
 
-  // ---- friends, waiting at the door ----
+  // ---- the monsters (the player in each level, and the faces on the title and cards) ----
   const eyes = (ctx, y, gap, r, look = 0) => { for (const s of [-1, 1]) { circle(ctx, s * gap, y, r, "#fff", BLACK, 1.5); circle(ctx, s * gap + look, y + 0.5, r * 0.5, BLACK); } };
   const FRIENDS = {
     bunny(ctx) {
@@ -118,6 +111,67 @@ const Art = (() => {
       oval(ctx, 0, 4, 17, 19, "#b18cff", "#5a32b8", 2.5);
       for (const x of [-7, 0, 7]) { circle(ctx, x, -3 - (x ? 0 : 3), 4.6, "#fff", BLACK, 1.5); circle(ctx, x, -3 - (x ? 0 : 3), 2.2, BLACK); }
       path(ctx, "#fff", () => { ctx.moveTo(-6, 8); ctx.quadraticCurveTo(0, 16, 6, 8); ctx.closePath(); }, BLACK, 1.5);
+    },
+  };
+
+  // ---- the thing each monster wants to reach at the end of its maze ----
+  const GOALS = {
+    bunny(ctx) {
+      path(ctx, "#ff8c1a", () => { ctx.moveTo(-9, -8); ctx.quadraticCurveTo(0, -14, 9, -8); ctx.lineTo(1.5, 22); ctx.quadraticCurveTo(0, 24, -1.5, 22); ctx.closePath(); }, "#b85a00", 2.5);
+      line(ctx, [[-5, -3], [-1, -2]], "#c96a00", 2); line(ctx, [[3, 3], [6, 2]], "#c96a00", 2); line(ctx, [[-3, 9], [0, 10]], "#c96a00", 2);
+      for (const k of [-1, 0, 1]) path(ctx, "#4fd04a", () => ctx.ellipse(k * 6, -17, 3.5, 9, k * 0.4, 0, TAU), "#2a8a2a", 1.5);
+    },
+    pumpkin(ctx) {
+      path(ctx, null, () => ctx.arc(0, -2, 15, Math.PI * 1.05, Math.PI * 1.95), "#5a3a1a", 2.5);
+      for (const [x, y, c] of [[-6, -6, "#ff6fa8"], [3, -9, "#6fd0ff"], [7, -5, "#ffd23d"]]) circle(ctx, x, y, 4.5, c, "rgba(0,0,0,.4)", 1.5);
+      poly(ctx, "#ff8c1a", [[-17, -4], [17, -4], [13, 20], [-13, 20]], "#a14d10", 2.5);
+      poly(ctx, "#ffe14a", [[-9, 3], [-3, 3], [-6, 9]], BLACK, 1.3); poly(ctx, "#ffe14a", [[9, 3], [3, 3], [6, 9]], BLACK, 1.3);
+      path(ctx, "#ffe14a", () => { ctx.moveTo(-8, 12); ctx.lineTo(8, 12); ctx.lineTo(5, 17); ctx.lineTo(-5, 17); ctx.closePath(); }, BLACK, 1.3);
+    },
+    ghost(ctx) {
+      box(ctx, -17, -2, 34, 24, 2, "#6a5a8c", "#2c2347", 2.5);
+      poly(ctx, "#3a2d5c", [[-21, -2], [0, -22], [21, -2]], "#2c2347", 2.5);
+      box(ctx, 8, -20, 6, 12, 1, "#3a2d5c", "#2c2347", 2);
+      box(ctx, -11, 3, 8, 9, 2, "#ffe14a", "#2c2347", 1.5); box(ctx, 3, 3, 8, 9, 2, "#ffe14a", "#2c2347", 1.5);
+      box(ctx, -4, 12, 8, 10, 4, "#2c2347");
+    },
+    vampire(ctx) {
+      for (const s of [-1, 1]) {
+        path(ctx, "#4a2a7a", () => { ctx.moveTo(s * 5, -2); ctx.quadraticCurveTo(s * 20, -20, s * 25, -2); ctx.quadraticCurveTo(s * 20, 2, s * 17, 7); ctx.quadraticCurveTo(s * 13, 2, s * 9, 8); ctx.quadraticCurveTo(s * 6, 4, s * 5, 6); ctx.closePath(); }, "#1c0f33", 2);
+        poly(ctx, "#2a1648", [[s * 4, -9], [s * 8, -21], [s * 11, -9]], "#1c0f33", 2);
+      }
+      oval(ctx, 0, 3, 10, 12, "#3a1f66", "#1c0f33", 2.5);
+      for (const s of [-1, 1]) { circle(ctx, s * 4.5, -1, 3.2, "#fff", BLACK, 1.2); circle(ctx, s * 4.5, -1, 1.5, "#e0252f"); }
+      poly(ctx, "#fff", [[-3.5, 6], [-1.5, 6], [-2.5, 10]], BLACK, 1); poly(ctx, "#fff", [[3.5, 6], [1.5, 6], [2.5, 10]], BLACK, 1);
+    },
+    zombie(ctx) {
+      path(ctx, "#ffcf5a", () => { ctx.moveTo(-17, -14); ctx.lineTo(17, -14); ctx.lineTo(0, 22); ctx.closePath(); }, "#a8691a", 2.5);
+      path(ctx, "#e8a050", () => { ctx.moveTo(-19, -16); ctx.quadraticCurveTo(0, -24, 19, -16); ctx.lineTo(17, -11); ctx.quadraticCurveTo(0, -18, -17, -11); ctx.closePath(); }, "#a8691a", 2);
+      for (const [x, y] of [[-6, -6], [5, -4], [0, 7]]) circle(ctx, x, y, 3.6, "#e0252f", "#8a1119", 1.3);
+      circle(ctx, -1, -2, 1.4, "#4fb83a"); circle(ctx, 8, -9, 1.4, "#4fb83a");
+    },
+    santa(ctx) {
+      box(ctx, -3.5, 14, 7, 8, 1, "#7a4a22", "#3f2410", 1.5);
+      for (const [w, y, h] of [[17, 6, 12], [14, -4, 12], [10, -14, 11]]) poly(ctx, "#2f9a5a", [[-w, y + h], [w, y + h], [0, y - 6]], "#1c6b3a", 2);
+      star(ctx, 0, -22, 6, "#ffe14a", "#b8860b");
+      for (const [x, y, c] of [[-6, 10, "#e0252f"], [7, 4, "#3d8bff"], [-3, -1, "#ffe14a"], [3, -9, "#e0252f"]]) circle(ctx, x, y, 2.6, c, null);
+    },
+    dino(ctx) {
+      path(ctx, "#fff3d0", () => ctx.ellipse(0, 3, 15, 19, 0, 0, TAU), "#a89060", 2.5);
+      for (const [x, y, r, c] of [[-6, -4, 4, "#8fd070"], [6, 5, 5, "#8fd070"], [-5, 12, 3, "#ffb020"], [5, -9, 2.6, "#ffb020"]]) circle(ctx, x, y, r, c);
+      line(ctx, [[-4, -15], [0, -10], [-2, -6], [3, -2]], "#a89060", 2);
+    },
+    pirate(ctx) {
+      box(ctx, -18, -4, 36, 22, 3, "#8a5a2b", "#3a2410", 2.5);
+      path(ctx, "#a8703a", () => { ctx.moveTo(-18, -4); ctx.quadraticCurveTo(-18, -18, 0, -18); ctx.quadraticCurveTo(18, -18, 18, -4); ctx.closePath(); }, "#3a2410", 2.5);
+      box(ctx, -3, -4, 6, 22, 0, "#ffcc33"); box(ctx, -18, 4, 36, 4, 0, "#ffcc33");
+      box(ctx, -4, 3, 8, 8, 2, "#ffe48a", "#8a6d00", 1.5);
+      for (const [x, y] of [[-10, -17], [2, -20], [10, -17]]) circle(ctx, x, y, 3.4, "#ffcc33", "#8a6d00", 1.2);
+    },
+    space(ctx) {
+      for (const s of [-1, 1]) poly(ctx, "#e0252f", [[s * 6, 8], [s * 16, 20], [s * 6, 17]], "#7a1119", 2);
+      path(ctx, "#f4f4f8", () => { ctx.moveTo(0, -24); ctx.quadraticCurveTo(14, -10, 8, 18); ctx.lineTo(-8, 18); ctx.quadraticCurveTo(-14, -10, 0, -24); }, "#5a6a88", 2.5);
+      circle(ctx, 0, -6, 5.5, "#7fd8ff", "#2a5a88", 2); poly(ctx, "#ff8c1a", [[-5, 18], [5, 18], [0, 26]], "#b85a00", 1.5);
     },
   };
 
@@ -244,18 +298,14 @@ const Art = (() => {
     ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.round(s * 0.2)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.fillText("START", c.x, c.y + s * 0.47);
   }
 
-  // The door with the friend in front of it. `openness` 0..1 swings it open when you arrive.
+  // The goal item, glowing, with a flag. `openness` 0..1 makes it jump for joy when you arrive.
   function goal(ctx, theme, c, s, t, openness) {
     const glow = 0.5 + Math.sin(t * 4) * 0.2;
-    circle(ctx, c.x, c.y, s * 0.62, `rgba(255,240,150,${0.25 * glow})`);
-    at(ctx, c.x, c.y, s, () => {
-      box(ctx, -14, -22, 28, 44, 12, "#6a3d1d", "#2f1a0a", 2.5);
-      box(ctx, -10 - openness * 6, -18, 20 - openness * 12, 40, 9, openness > 0.1 ? "#ffe9a0" : "#a8672e", "#2f1a0a", 1.5);
-      if (openness < 0.1) circle(ctx, 6, 3, 1.8, "#ffd23d");
-    });
-    at(ctx, c.x + s * 0.22, c.y + s * 0.1 + Math.sin(t * 3) * 1.5, s * 0.8, () => FRIENDS[theme.id](ctx));
-    line(ctx, [[c.x - s * 0.32, c.y + s * 0.4], [c.x - s * 0.32, c.y - s * 0.25]], "#fff", 2);
-    poly(ctx, "#ff3d6e", [[c.x - s * 0.32, c.y - s * 0.25], [c.x - s * 0.12, c.y - s * 0.17 + Math.sin(t * 6) * 2], [c.x - s * 0.32, c.y - s * 0.09]], null);
+    circle(ctx, c.x, c.y, s * 0.62, `rgba(255,240,150,${0.3 * glow})`);
+    const hop = openness > 0 ? Math.abs(Math.sin(t * 12)) * s * 0.15 : Math.sin(t * 3) * 1.5;
+    at(ctx, c.x + s * 0.06, c.y - hop, s * 0.85 * (1 + openness * 0.2), () => GOALS[theme.id](ctx));
+    line(ctx, [[c.x - s * 0.36, c.y + s * 0.4], [c.x - s * 0.36, c.y - s * 0.25]], "#fff", 2);
+    poly(ctx, "#ff3d6e", [[c.x - s * 0.36, c.y - s * 0.25], [c.x - s * 0.16, c.y - s * 0.17 + Math.sin(t * 6) * 2], [c.x - s * 0.36, c.y - s * 0.09]], null);
   }
 
   function collectible(ctx, theme, c, s, t, k) {
@@ -263,24 +313,16 @@ const Art = (() => {
     circle(ctx, c.x, c.y + s * 0.18, s * 0.2, "rgba(0,0,0,.15)");
     at(ctx, c.x, c.y + bob, s * 0.6, () => COLLECT[theme.id](ctx, k));
   }
-  // Two swirls that are twins: step in one and you come out of the other.
-  function portal(ctx, c, s, t, k) {
-    const color = ["#c06bff", "#3fd0ff"][k % 2];
-    circle(ctx, c.x, c.y, s * 0.36, "rgba(0,0,0,.25)");
-    for (let i = 0; i < 3; i++) {
-      const r = s * (0.32 - i * 0.09), a = t * 3 * (i % 2 ? -1 : 1);
-      path(ctx, null, () => ctx.arc(c.x, c.y, r, a, a + Math.PI * 1.5), i === 1 ? "#fff" : color, Math.max(3, s * 0.06));
-    }
-  }
   // Darkness with a glow round the explorer; walls and floor beyond it are hidden.
   function darkness(ctx, x, y, radius, w, h) {
     const g = ctx.createRadialGradient(x, y, radius * 0.35, x, y, radius);
     g.addColorStop(0, "rgba(6,2,14,0)"); g.addColorStop(1, "rgba(6,2,14,.96)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }
+  const goalItem = (ctx, id, x, y, size) => at(ctx, x, y, size, () => GOALS[id](ctx));
   const friend = (ctx, id, x, y, size) => at(ctx, x, y, size, () => FRIENDS[id](ctx));
   const sparkle = (ctx, x, y, r, a, color) => { ctx.globalAlpha = a; star(ctx, x, y, r, color, null); ctx.globalAlpha = 1; };
   const drawCollect = (ctx, id, x, y, size, k = 0) => at(ctx, x, y, size, () => COLLECT[id](ctx, k));
 
-  return { background, geometry, centre, drawMaze, startPad, goal, collectible, explorer, portal, darkness, friend, drawCollect, sparkle, box, circle, path, poly, hash };
+  return { background, geometry, centre, drawMaze, startPad, goal, collectible, hero, darkness, friend, goalItem, drawCollect, sparkle, box, circle, path, poly, hash };
 })();

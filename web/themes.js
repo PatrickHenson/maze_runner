@@ -1,0 +1,35 @@
+// One theme per level. Words are for beginner readers and are shown on screen, never spoken.
+// `id` picks the drawing in art.js; the colours are used by the maze itself.
+"use strict";
+
+const THEMES = [
+  { id: "bunny", name: "Bunny Meadow", cols: 8, rows: 6, items: 6, collect: "eggs", friend: "Bun Bun",
+    bar: "Find the way to the door. Get the eggs!", win: "Hop hop hooray! Bun Bun says thank you!",
+    sky: ["#bfe9ff", "#e8ffd6"], floor: "#d8f5b8", floor2: "#c9ee9f", wall: "#7bbf5a", wallDark: "#4f8f3a", ink: "#2c5a1f" },
+  { id: "pumpkin", name: "Pumpkin Patch", cols: 10, rows: 7, items: 8, collect: "candy", friend: "Jack",
+    bar: "Find the way to the door. Get the candy!", win: "Happy Halloween! Jack loves the candy!",
+    sky: ["#2a1250", "#5b2a8c"], floor: "#3b2260", floor2: "#33194f", wall: "#ff9a2a", wallDark: "#b85a00", ink: "#fff3d0" },
+  { id: "ghost", name: "Boo's Haunted House", cols: 11, rows: 7, items: 8, portals: 2, collect: "lollipops", friend: "Boo",
+    bar: "Find the door. A swirl zips you to its twin!", win: "Boo-hoo-hooray! Boo loves the lollipops!",
+    sky: ["#1b2a4a", "#4a5f8f"], floor: "#8c9cc4", floor2: "#8191ba", wall: "#e6ecff", wallDark: "#7a88b0", ink: "#fff" },
+  { id: "vampire", name: "Count Batty's Castle", cols: 12, rows: 8, items: 10, dark: true, collect: "moons", friend: "Count Batty",
+    bar: "It is dark! Find the glowing door. Get the moons!", win: "Bleh-hah-hah! Count Batty is so happy!",
+    sky: ["#14081f", "#3a1450"], floor: "#2a1840", floor2: "#231236", wall: "#8a4fc0", wallDark: "#4e2a7a", ink: "#f2e4ff" },
+  { id: "zombie", name: "Silly Zombie Street", cols: 14, rows: 9, items: 12, collect: "cupcakes", friend: "Zed",
+    bar: "Find the way to the door. Get the cupcakes!", win: "Zed is silly and happy. Yum, cupcakes!",
+    sky: ["#16301f", "#3f6b3a"], floor: "#4d6b45", floor2: "#445f3d", wall: "#a8d36a", wallDark: "#5f8a2e", ink: "#10230f" },
+  { id: "santa", name: "Santa's Snowy Path", cols: 16, rows: 10, items: 14, slide: true, collect: "presents", friend: "Santa",
+    bar: "The snow is slippery! You slide along. Get the presents!", win: "Ho ho ho! Merry Christmas!",
+    sky: ["#9fd4f5", "#e9f6ff"], floor: "#f4fbff", floor2: "#e3f1fb", wall: "#2f9a5a", wallDark: "#1c6b3a", ink: "#0f3a22" },
+  { id: "dino", name: "Dino Jungle", cols: 17, rows: 10, items: 14, collect: "leaves", friend: "Rexy",
+    bar: "Find the way to the cave door. Get the leaves!", win: "Rawr! That means thank you! Rexy is happy!",
+    sky: ["#7fd8a0", "#d8f5b0"], floor: "#b8e08a", floor2: "#a9d47c", wall: "#7a5a3a", wallDark: "#4a3320", ink: "#25401a" },
+  { id: "pirate", name: "Pirate Island", cols: 18, rows: 11, items: 16, portals: 2, collect: "coins", friend: "Captain Pip",
+    bar: "Find the door. Swirls zip you across! Get the coins!", win: "Yo ho ho! Captain Pip is rich!",
+    sky: ["#6fd0ff", "#c8f0ff"], floor: "#f3dc9a", floor2: "#e8cd84", wall: "#8a5a2b", wallDark: "#5a3a18", ink: "#3a2410" },
+  { id: "space", name: "Moon Monster Maze", cols: 20, rows: 12, items: 18, collect: "stars", friend: "Fuzzo",
+    bar: "Find the way to the moon door. Get the stars!", win: "Fuzzo is happy! You finished every maze!",
+    sky: ["#070b2a", "#1a2a6a"], floor: "#1b2250", floor2: "#161c44", wall: "#4fc3ff", wallDark: "#1f6fa8", ink: "#e8f6ff" },
+];
+
+if (typeof module !== "undefined") module.exports = THEMES;

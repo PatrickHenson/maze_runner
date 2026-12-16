@@ -135,7 +135,7 @@ function drawPlay() {
   if (!theme.dark && clock < trailUntil) drawTrail(s);
   const a = Art.centre(geom, cell, maze), b = move ? Art.centre(geom, move.to, maze) : a, t = move ? move.t : 0;
   const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
-  if (theme.dark) Art.darkness(ctx, px, py, s * 3.2, VIEW_W, VIEW_H);
+  if (theme.dark) Art.darkness(ctx, px, py, s * 3.2, VIEW_W, VIEW_H, theme.dark, clock);
   if (theme.dark && clock < trailUntil) drawTrail(s);
   items.forEach((k, i) => Art.collectible(ctx, theme, Art.centre(geom, i, maze), s, clock, k));
   const joy = arrivedAt === null ? 0 : Math.min(1, (clock - arrivedAt) * 3);
@@ -152,7 +152,8 @@ function panel(w, h) {
 function drawTitle() {
   Art.background(ctx, THEMES[Math.floor(clock / 3) % THEMES.length], clock, VIEW_W, VIEW_H);
   textFit("Maze Runner", VIEW_W / 2, 150, 800, 110, "#fff", "center");
-  THEMES.forEach((t, i) => Art.friend(ctx, t.id, 110 + i * 123, 300 + Math.sin(clock * 3 + i) * 6, 96));
+  const gap = 800 / (THEMES.length - 1);
+  THEMES.forEach((t, i) => Art.friend(ctx, t.id, 80 + i * gap, 300 + Math.sin(clock * 3 + i) * 6, Math.min(96, gap * 0.95)));
   const n = saved();
   textFit("Press SPACE to play", VIEW_W / 2, 480, 800, 48, "#ffe14a", "center");
   if (n > 0) textFit(`Keep going at level ${n + 1}.  Press N to start at the beginning.`, VIEW_W / 2, 540, 880, 28, "#fff", "center");

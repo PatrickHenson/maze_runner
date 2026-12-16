@@ -12,7 +12,7 @@ vampire, zombie, Santa, dinosaur, pirate, space) where the player is the level's
   never add a feature (walls, items) that can break that.
 - Instructions are short beginner-reader words shown in the fixed bar under the play field, never spoken.
 - Every character and goal item are original. Don't copy characters or art from other games.
-- Level twists live in `themes.js` flags (`dark`, `slide`), not in special cases elsewhere.
+- Level twists live in `themes.js` flags (`dark`: night/flicker/fog, `slide`), not in special cases elsewhere.
 
 ## Environment
 - Plain HTML5 canvas and JavaScript, no dependencies or build step. Sounds are synthesised in the browser.

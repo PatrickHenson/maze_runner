@@ -20,13 +20,15 @@ title continues, N starts over. Words on screen are short and easy to read; noth
 |---|-------|----------|------|---------|-------|
 | 1 | Bunny Meadow | Bun Bun | carrot | eggs | |
 | 2 | Pumpkin Patch | Jack | candy bucket | candy | |
-| 3 | Boo's Haunted House | Boo the ghost | haunted house | lollipops | |
-| 4 | Count Batty's Castle | Count Batty | bat | moons | it is dark; the goal and moons glow |
+| 3 | Boo's Haunted House | Boo the ghost | haunted house | lollipops | dark and spooky: a flickering lamp |
+| 4 | Count Batty's Castle | Count Batty | bat | moons | it is dark; a lamp lights your way |
 | 5 | Silly Zombie Street | Zed | pizza | cupcakes | |
 | 6 | Santa's Snowy Path | Santa | tree | presents | slippery snow: you glide along corridors |
 | 7 | Dino Jungle | Rexy | egg | leaves | |
-| 8 | Pirate Island | Captain Pip | treasure chest | coins | |
-| 9 | Moon Monster Maze | Fuzzo | rocket | stars | the biggest maze |
+| 8 | Mummy Desert | Mo the Mummy | pyramid | scarab beetles | |
+| 9 | Pirate Island | Captain Pip | treasure chest | coins | foggy: you see by lantern light |
+| 10 | Robo Factory | Robo | battery | gears | |
+| 11 | Moon Monster Maze | Fuzzo | rocket | stars | the biggest maze |
 
 ![Bunny Meadow](docs/level1.png) ![Boo's Haunted House](docs/level3.png)
 ![Count Batty's Castle](docs/level4.png) ![Santa's Snowy Path](docs/level6.png)

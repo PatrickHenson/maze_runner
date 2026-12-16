@@ -41,10 +41,10 @@ console.log("PASS the same seed gives the same maze, a different seed a differen
 
 for (const t of Themes) {
   const m = Maze.generate(t.cols, t.rows, 42);
-  const items = Maze.scatter(m, t.items + 2 * (t.portals || 0), 42);
-  assert.strictEqual(items.length, t.items + 2 * (t.portals || 0), `${t.name}: not enough room for its collectibles`);
+  const items = Maze.scatter(m, t.items, 42);
+  assert.strictEqual(items.length, t.items, `${t.name}: not enough room for its collectibles`);
   assert.ok(!items.includes(m.start) && !items.includes(m.goal), `${t.name}: collectible on start or goal`);
   assert.ok(Maze.solve(m, m.start, m.goal), `${t.name}: unsolvable`);
-  assert.ok(t.bar && t.win && t.collect && t.friend, `${t.name}: missing words`);
+  assert.ok(t.bar && t.win && t.collect && t.friend && t.goal, `${t.name}: missing words`);
 }
 console.log(`PASS ${Themes.length} themes have a solvable maze and words to read`);

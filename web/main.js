@@ -15,7 +15,7 @@ let mazeLayer = null;                // the floor and walls, drawn once per maze
 let screen = "title";                 // title | card | play | win
 let levelNo = 0, theme = THEMES[0], maze = null, geom = null, seed = 0;
 let cell = 0, move = null, face = { x: 0, y: 1 };
-let items = new Map(), portals = new Map(), tele = -1, lastDir = null, got = 0, total = 0, particles = [];
+let items = new Map(), lastDir = null, got = 0, total = 0, particles = [];
 let clock = 0, trailUntil = 0, arrivedAt = null, held = [], latch = null;
 
 function fit() {
@@ -42,11 +42,9 @@ function newMaze() {
   mazeLayer = document.createElement("canvas"); mazeLayer.width = VIEW_W; mazeLayer.height = VIEW_H;
   Art.drawMaze(mazeLayer.getContext("2d"), maze, theme, geom);
   cell = maze.start; move = null; face = { x: 0, y: 1 };
-  const spots = Maze.scatter(maze, theme.items + 2 * (theme.portals || 0), seed);
-  items = new Map(spots.slice(0, theme.items).map((c, k) => [c, k]));
-  portals = new Map();           // each pair of swirls leads to each other
-  for (let k = theme.items; k < spots.length; k += 2) { portals.set(spots[k], spots[k + 1]); portals.set(spots[k + 1], spots[k]); }
-  tele = -1; lastDir = null;
+  const spots = Maze.scatter(maze, theme.items, seed);
+  items = new Map(spots.map((c, k) => [c, k]));
+  lastDir = null;
   total = items.size; got = 0; particles = []; arrivedAt = null; held = []; latch = null; trailUntil = 0;
 }
 function goTo(next) { screen = next; if (next === "card") newMaze(); }
@@ -70,13 +68,6 @@ function burst(x, y, color) {
   }
 }
 function arrive() {
-  if (cell !== tele) tele = -1;
-  if (portals.has(cell) && tele < 0) {
-    const from = Art.centre(geom, cell, maze);
-    burst(from.x, from.y, "#c06bff"); cell = tele = portals.get(cell); Sound.play("portal");
-    const to = Art.centre(geom, cell, maze);
-    burst(to.x, to.y, "#3fd0ff");
-  }
   const c = Art.centre(geom, cell, maze);
   if (items.has(cell)) { items.delete(cell); got++; Sound.play("collect"); burst(c.x, c.y, "#ffe14a"); }
   if (cell === maze.goal) { arrivedAt = clock; Sound.play("door"); }
@@ -142,15 +133,14 @@ function drawPlay() {
   const s = geom.size;
   Art.startPad(ctx, Art.centre(geom, maze.start, maze), s, clock);
   if (!theme.dark && clock < trailUntil) drawTrail(s);
-  let n = 0;
-  portals.forEach((_, i) => Art.portal(ctx, Art.centre(geom, i, maze), s, clock, n++ >> 1));
   const a = Art.centre(geom, cell, maze), b = move ? Art.centre(geom, move.to, maze) : a, t = move ? move.t : 0;
   const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
   if (theme.dark) Art.darkness(ctx, px, py, s * 3.2, VIEW_W, VIEW_H);
   if (theme.dark && clock < trailUntil) drawTrail(s);
   items.forEach((k, i) => Art.collectible(ctx, theme, Art.centre(geom, i, maze), s, clock, k));
-  Art.goal(ctx, theme, Art.centre(geom, maze.goal, maze), s, clock, arrivedAt === null ? 0 : Math.min(1, (clock - arrivedAt) * 3));
-  if (arrivedAt === null || clock - arrivedAt < 0.5) Art.explorer(ctx, px, py, s * 0.8, face, clock, !!move);
+  const joy = arrivedAt === null ? 0 : Math.min(1, (clock - arrivedAt) * 3);
+  Art.goal(ctx, theme, Art.centre(geom, maze.goal, maze), s, clock, joy);
+  Art.hero(ctx, theme.id, px - s * 0.2 * joy, py, s * 0.8, face, clock, !!move || joy > 0);
   for (const p of particles) Art.sparkle(ctx, p.x, p.y, 6, Math.max(0, p.life), p.color);
   setBar(theme.bar, "Walk with the arrow keys. H = hint. R = new maze.", true);
 }
@@ -166,7 +156,7 @@ function drawTitle() {
   const n = saved();
   textFit("Press SPACE to play", VIEW_W / 2, 480, 800, 48, "#ffe14a", "center");
   if (n > 0) textFit(`Keep going at level ${n + 1}.  Press N to start at the beginning.`, VIEW_W / 2, 540, 880, 28, "#fff", "center");
-  setBar(n > 0 ? "Press SPACE to keep going." : "Press SPACE to play.", "Find the door in every maze. Walk with the arrow keys.", false);
+  setBar(n > 0 ? "Press SPACE to keep going." : "Press SPACE to play.", "Help each monster get to its goal. Walk with the arrow keys.", false);
 }
 
 function drawCard() {
@@ -174,8 +164,10 @@ function drawCard() {
   panel(720, 500);
   textFit(`Level ${levelNo + 1} of ${THEMES.length}`, VIEW_W / 2, 200, 600, 30, "#b8b0e0", "center");
   textFit(theme.name, VIEW_W / 2, 270, 660, 64, "#fff", "center");
-  Art.friend(ctx, theme.id, VIEW_W / 2, 390, 150);
-  textFit(`${theme.friend} is waiting at the door.`, VIEW_W / 2, 500, 660, 32, "#ffe14a", "center");
+  Art.friend(ctx, theme.id, VIEW_W / 2 - 150, 395, 150);
+  Art.goalItem(ctx, theme.id, VIEW_W / 2 + 150, 395, 130);
+  textFit("→", VIEW_W / 2, 400, 100, 60, "#fff", "center");
+  textFit(`Help ${theme.friend} get to the ${theme.goal}.`, VIEW_W / 2, 500, 660, 32, "#ffe14a", "center");
   textFit("Press SPACE to go.", VIEW_W / 2, 560, 660, 28, "#fff", "center");
   setBar(theme.bar, "Walk with the arrow keys. H = hint. R = new maze.", false);
 }
@@ -185,7 +177,8 @@ function drawWin() {
   ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   panel(760, 480);
   textFit("You did it!", VIEW_W / 2, 210, 700, 76, "#ffe14a", "center");
-  Art.friend(ctx, theme.id, VIEW_W / 2 - 230, 370, 150);
+  Art.friend(ctx, theme.id, VIEW_W / 2 - 260, 370, 130);
+  Art.goalItem(ctx, theme.id, VIEW_W / 2 - 150, 380, 100);
   textFit(theme.win, VIEW_W / 2 + 90, 330, 400, 30, "#fff", "center");
   textFit(`You got ${got} of ${total} ${theme.collect}.`, VIEW_W / 2 + 90, 390, 400, 30, "#b8f0ff", "center");
   const last = levelNo === THEMES.length - 1;
@@ -194,7 +187,7 @@ function drawWin() {
   const t = clock % 1.2;
   if (t < 0.05) for (let i = 0; i < 5; i++) burst(120 + Math.random() * 720, 90 + Math.random() * 120, ["#ff5fa8", "#ffe14a", "#5fe8ff", "#7dff6a"][i % 4]);
   for (const p of particles) Art.sparkle(ctx, p.x, p.y, 7, Math.max(0, p.life), p.color);
-  setBar("Great job! You found the door.", "Press SPACE for the next maze.", true);
+  setBar(`Great job! ${theme.friend} found the ${theme.goal}.`, "Press SPACE for the next maze.", true);
 }
 
 function draw() {

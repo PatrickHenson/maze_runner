@@ -3,16 +3,16 @@
 ## Project Overview
 Maze Runner is a static browser game of randomly made 2D mazes for children aged 5+, hosted at
 `games.home.arpa/maze_runner/` on the home lab. Each level is a themed place (bunny, pumpkin, ghost,
-vampire, zombie, Santa, dinosaur, pirate, space) with a friendly character waiting at the door.
+vampire, zombie, Santa, dinosaur, pirate, space) where the player is the level's monster and the goal is its matching item (bunny→carrot, vampire→bat, Santa→tree).
 
 ## Design rules
 - Keyboard only (arrows or WASD; Space/Enter, H hint, R new maze, M mute, Esc title). Pure fun: no lives, no
   timers, no game over, nothing chases or hurts the player, all art kid appropriate and cute.
 - Every maze must be solvable. Mazes are made from a seeded depth-first walk, so every cell is reachable;
-  never add a feature (portals, walls, items) that can break that.
+  never add a feature (walls, items) that can break that.
 - Instructions are short beginner-reader words shown in the fixed bar under the play field, never spoken.
-- The explorer and every character are original. Don't copy characters or art from other games.
-- Level twists live in `themes.js` flags (`dark`, `slide`, `portals`), not in special cases elsewhere.
+- Every character and goal item are original. Don't copy characters or art from other games.
+- Level twists live in `themes.js` flags (`dark`, `slide`), not in special cases elsewhere.
 
 ## Environment
 - Plain HTML5 canvas and JavaScript, no dependencies or build step. Sounds are synthesised in the browser.

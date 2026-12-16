@@ -105,6 +105,27 @@ const Art = (() => {
       circle(ctx, -3, -3, 1, "#2a6a1a"); circle(ctx, 3, -3, 1, "#2a6a1a");
       path(ctx, "#fff", () => { ctx.moveTo(-7, -1); ctx.quadraticCurveTo(0, 5, 7, -1); ctx.quadraticCurveTo(0, 1.5, -7, -1); }, BLACK, 1.3);
     },
+    mummy(ctx) {
+      for (const s of [-1, 1]) { line(ctx, [[s * 11, 4], [s * 20, 0]], "#a89060", 5); line(ctx, [[s * 11, 4], [s * 20, 0]], "#efe4c8", 3); circle(ctx, s * 21, 0, 3.4, "#efe4c8", "#a89060", 1.8); }
+      box(ctx, -12, 0, 24, 22, 7, "#efe4c8", "#a89060", 2.5);
+      for (const y of [4, 10, 16]) line(ctx, [[-11, y + 2], [11, y - 2]], "#a89060", 1.6);
+      path(ctx, "#efe4c8", () => { ctx.moveTo(8, 21); ctx.lineTo(16, 25); ctx.lineTo(10, 19); ctx.closePath(); }, "#a89060", 1.3);
+      circle(ctx, 0, -9, 13, "#efe4c8", "#a89060", 2.5);
+      line(ctx, [[-11, -16], [10, -6]], "#a89060", 1.6); line(ctx, [[-12, -3], [11, -13]], "#a89060", 1.6);
+      box(ctx, -10, -13, 20, 7, 3, "#2a2018");
+      for (const s of [-1, 1]) { circle(ctx, s * 4.6, -9.5, 2.8, "#fff"); circle(ctx, s * 4.6, -9.5, 1.3, BLACK); }
+      path(ctx, null, () => ctx.arc(0, -2, 3, 0.2, Math.PI - 0.2), "#a89060", 1.6);
+    },
+    robot(ctx) {
+      line(ctx, [[0, -17], [0, -24]], "#4c5a70", 2.5); circle(ctx, 0, -25, 3.2, "#ff4550", BLACK, 1.5);
+      for (const s of [-1, 1]) { line(ctx, [[s * 12, 6], [s * 20, 11]], "#4c5a70", 4); circle(ctx, s * 21, 12, 3.6, "#b8c4d6", "#4c5a70", 1.8); }
+      box(ctx, -12, 3, 24, 16, 3, "#8fa0b8", "#4c5a70", 2.5); box(ctx, -6, 7, 12, 7, 2, "#2a3a55");
+      circle(ctx, -3, 10.5, 1.6, "#5fe8ff"); circle(ctx, 3, 10.5, 1.6, "#ffe14a");
+      box(ctx, -12, 19, 9, 4, 1.5, BLACK); box(ctx, 3, 19, 9, 4, 1.5, BLACK);
+      box(ctx, -14, -17, 28, 20, 5, "#b8c4d6", "#4c5a70", 2.5);
+      for (const s of [-1, 1]) { circle(ctx, s * 6, -9, 4.6, "#2a3a55", "#4c5a70", 1.5); circle(ctx, s * 6, -9, 2.4, "#5fe8ff"); }
+      line(ctx, [[-6, -1], [-3, 1], [0, -1], [3, 1], [6, -1]], "#2a3a55", 1.8);
+    },
     space(ctx) {
       for (const s of [-1, 1]) { line(ctx, [[s * 6, -14], [s * 11, -24]], "#7a3ac0", 2.5); circle(ctx, s * 11, -25, 3.5, "#ffd93d", "#b8860b", 1.5); line(ctx, [[s * 14, 4], [s * 22, -3]], "#7a3ac0", 5); circle(ctx, s * 22, -4, 3.5, "#b18cff", "#5a32b8", 1.5); }
       for (let i = -3; i <= 3; i++) poly(ctx, "#7a3ac0", [[i * 5 - 3, -8], [i * 5, -17], [i * 5 + 3, -8]]);
@@ -168,6 +189,20 @@ const Art = (() => {
       box(ctx, -4, 3, 8, 8, 2, "#ffe48a", "#8a6d00", 1.5);
       for (const [x, y] of [[-10, -17], [2, -20], [10, -17]]) circle(ctx, x, y, 3.4, "#ffcc33", "#8a6d00", 1.2);
     },
+    mummy(ctx) {
+      poly(ctx, "#e8c060", [[-23, 21], [23, 21], [0, -21]], "#8a6d20", 2.5);
+      poly(ctx, "#f4d888", [[0, -21], [23, 21], [6, 21]]);
+      for (const [x0, x1, y] of [[-17, 17, 8], [-10, 10, -4]]) line(ctx, [[x0 + 2, y], [x1 - 2, y]], "#b8902a", 1.8);
+      for (const x of [-9, 0, 9]) line(ctx, [[x, 8], [x, 21]], "#b8902a", 1.5);
+      box(ctx, -4.5, 11, 9, 10, 2, "#3a2a10");
+      star(ctx, 0, -25, 4.5, "#ffe14a", "#b8860b");
+    },
+    robot(ctx) {
+      box(ctx, -5, -22, 10, 6, 2, "#8a96a8", "#4c5a70", 2);
+      box(ctx, -13, -17, 26, 40, 5, "#4fd04a", "#1f7a33", 2.5);
+      for (const y of [-12, -3, 6]) box(ctx, -9, y, 18, 6, 2, "#c8f5b0");
+      poly(ctx, "#ffe14a", [[2, -14], [-6, 2], [-1, 2], [-3, 14], [6, -2], [1, -2]], "#a88a00", 1.3);
+    },
     space(ctx) {
       for (const s of [-1, 1]) poly(ctx, "#e0252f", [[s * 6, 8], [s * 16, 20], [s * 6, 17]], "#7a1119", 2);
       path(ctx, "#f4f4f8", () => { ctx.moveTo(0, -24); ctx.quadraticCurveTo(14, -10, 8, 18); ctx.lineTo(-8, 18); ctx.quadraticCurveTo(-14, -10, 0, -24); }, "#5a6a88", 2.5);
@@ -204,6 +239,17 @@ const Art = (() => {
     pirate(ctx) {
       circle(ctx, 0, 0, 10, "#ffcc33", "#8a6d00", 2); circle(ctx, 0, 0, 6.5, null, "#ffe48a", 1.5); star(ctx, 0, 0, 4, "#ffe48a", null);
     },
+    mummy(ctx, k) {
+      const c = ["#2fb8a8", "#4f8fe0", "#c06bff"][k % 3];
+      for (const s of [-1, 1]) for (const y of [-5, 1, 7]) line(ctx, [[s * 6, y], [s * 12, y + (y > 0 ? 3 : -2)]], "#3a2a10", 2);
+      path(ctx, c, () => ctx.ellipse(0, 2, 8, 10, 0, 0, TAU), "#1a4a44", 2); circle(ctx, 0, -9, 4.2, c, "#1a4a44", 1.5);
+      line(ctx, [[0, -6], [0, 12]], "#ffe14a", 2); path(ctx, null, () => ctx.ellipse(0, 3, 5, 5, 0, 0, TAU), "#ffe14a", 1.5);
+    },
+    robot(ctx, k) {
+      const c = ["#c0c8d8", "#ffcf5a", "#7fd8ff"][k % 3];
+      for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3; line(ctx, [[Math.cos(t) * 5, Math.sin(t) * 5], [Math.cos(t) * 11, Math.sin(t) * 11]], "rgba(0,0,0,.45)", 6); line(ctx, [[Math.cos(t) * 5, Math.sin(t) * 5], [Math.cos(t) * 11, Math.sin(t) * 11]], c, 3.5); }
+      circle(ctx, 0, 0, 8, c, "rgba(0,0,0,.45)", 1.5); circle(ctx, 0, 0, 3, "#3a4558");
+    },
     space(ctx) { star(ctx, 0, 0, 12, "#ffe14a", "#b8860b"); },
     ghost(ctx, k) {
       const c = ["#ff6fa8", "#6fd0ff", "#ffd23d"][k % 3];
@@ -217,7 +263,7 @@ const Art = (() => {
   };
 
   // ---- the scenery behind and around the maze ----
-  const AMBIENT = { bunny: "clouds", pirate: "clouds", dino: "clouds", pumpkin: "bats", vampire: "bats", zombie: "bubbles", ghost: "stars", santa: "snow", space: "stars" };
+  const AMBIENT = { bunny: "clouds", pirate: "clouds", dino: "clouds", pumpkin: "bats", vampire: "bats", zombie: "bubbles", ghost: "stars", santa: "snow", space: "stars", robot: "gears", mummy: "sand" };
   function ambient(ctx, kind, w, h, t, theme) {
     for (let i = 0; i < 26; i++) {
       const sx = hash(i, 1), sy = hash(i, 2), sp = 0.2 + hash(i, 3) * 0.8;
@@ -233,6 +279,15 @@ const Art = (() => {
       } else if (kind === "bubbles") {
         const x = sx * w, y = h - ((sy * h + t * 22 * sp) % (h + 30)) + 15;
         circle(ctx, x + Math.sin(t + i) * 8, y, 4 + sp * 8, "rgba(190,255,140,.25)", "rgba(210,255,170,.5)", 1.5);
+      } else if (kind === "sand") {
+        if (i > 14) break;
+        const x = ((sx * w + t * 90 * sp) % (w + 40)) - 20, y = sy * h + Math.sin(t * 2 + i) * 10;
+        circle(ctx, x, y, 1.5 + sp * 1.5, "rgba(255,240,200,.6)");
+      } else if (kind === "gears") {
+        if (i > 9) break;
+        const x = sx * w, y = sy * h, r = 16 + sp * 26, rot = t * 0.4 * (i % 2 ? -1 : 1);
+        circle(ctx, x, y, r, null, "rgba(255,255,255,.13)", 5);
+        for (let k = 0; k < 8; k++) { const q = rot + k * Math.PI / 4; line(ctx, [[x + Math.cos(q) * r, y + Math.sin(q) * r], [x + Math.cos(q) * (r + 7), y + Math.sin(q) * (r + 7)]], "rgba(255,255,255,.13)", 5); }
       } else if (kind === "bats") {
         if (i > 5) break;
         const x = ((sx * w + t * 60 * sp) % (w + 100)) - 50, y = 40 + sy * h * 0.7 + Math.sin(t * 2 + i) * 18, f = Math.sin(t * 14 + i) * 6;
@@ -258,6 +313,8 @@ const Art = (() => {
     space(ctx) { circle(ctx, 0, 0, 3, null, "#2a3470", 1.5); },
     ghost(ctx) { circle(ctx, 0, 0, 1.8, "#c8d4f4"); circle(ctx, 5, 3, 1.2, "#c8d4f4"); },
     dino(ctx) { line(ctx, [[-4, 3], [0, -3], [4, 3]], "#8ec45a", 2); },
+    mummy(ctx) { circle(ctx, 0, 0, 1.8, "#c9964a"); circle(ctx, 5, 3, 1.2, "#c9964a"); },
+    robot(ctx) { circle(ctx, 0, 0, 2.2, "#9aa8bc"); circle(ctx, 0, 0, 0.8, "#6a788c"); },
   };
 
   // ---- the maze itself ----
@@ -313,11 +370,19 @@ const Art = (() => {
     circle(ctx, c.x, c.y + s * 0.18, s * 0.2, "rgba(0,0,0,.15)");
     at(ctx, c.x, c.y + bob, s * 0.6, () => COLLECT[theme.id](ctx, k));
   }
-  // Darkness with a glow round the explorer; walls and floor beyond it are hidden.
-  function darkness(ctx, x, y, radius, w, h) {
-    const g = ctx.createRadialGradient(x, y, radius * 0.35, x, y, radius);
-    g.addColorStop(0, "rgba(6,2,14,0)"); g.addColorStop(1, "rgba(6,2,14,.96)");
+  // Darkness round the hero; what lies beyond is hidden. night = black, flicker = a wobbly spooky
+  // lamp, fog = pale mist with a warm lantern glow.
+  function darkness(ctx, x, y, radius, w, h, kind, t) {
+    if (kind === "flicker") radius *= 1 + 0.1 * Math.sin(t * 13) + 0.06 * Math.sin(t * 31 + 1) - (Math.sin(t * 2.3) > 0.96 ? 0.3 : 0);
+    const fog = kind === "fog", g = ctx.createRadialGradient(x, y, radius * 0.35, x, y, radius);
+    const rgb = fog ? "206,220,230" : kind === "flicker" ? "8,12,40" : "6,2,14";
+    g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(1, `rgba(${rgb},${fog ? 0.96 : 0.97})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    if (fog) {
+      const l = ctx.createRadialGradient(x, y, 0, x, y, radius * 0.8);
+      l.addColorStop(0, "rgba(255,200,90,.35)"); l.addColorStop(1, "rgba(255,200,90,0)");
+      ctx.fillStyle = l; ctx.fillRect(0, 0, w, h);
+    }
   }
   const goalItem = (ctx, id, x, y, size) => at(ctx, x, y, size, () => GOALS[id](ctx));
   const friend = (ctx, id, x, y, size) => at(ctx, x, y, size, () => FRIENDS[id](ctx));
